@@ -16,6 +16,8 @@ jobs:
   release:
     name: Changesets Version & Publish
     runs-on: ubuntu-latest
+    env:
+      NPM_TOKEN: ${{ secrets.NPM_TOKEN }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -40,12 +42,11 @@ jobs:
         run: bun run release:check
 
       - name: Create Release Pull Request or Publish to npm
-        if: ${{ secrets.NPM_TOKEN != '' }}
+        if: env.NPM_TOKEN != ''
         uses: changesets/action@v1
         with:
           version: bunx @changesets/cli version
           publish: bun run build && bun run package:check && npm publish --access public
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          NPM_TOKEN: ${{ secrets.NPM_TOKEN }}
           NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}

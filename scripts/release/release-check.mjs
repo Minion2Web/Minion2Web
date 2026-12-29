@@ -27,8 +27,8 @@ assert(changesetConfig.baseBranch === "main", "Changesets baseBranch must be mai
 const checks = [
   ["bun", ["run", "lint"]],
   ["bun", ["run", "typecheck"]],
-  ["bun", ["run", "test"]],
   ["bun", ["run", "build"]],
+  ["bun", ["run", "test"]],
   ["bun", ["run", "package:check"]],
 ];
 

@@ -3,10 +3,18 @@ import {
   badgeContract,
   buttonContract,
   type ComponentContract,
+  cardContract,
+  codeBlockContract,
   dialogContract,
   dropdownContract,
   inputContract,
+  kbdContract,
+  selectContract,
   separatorContract,
+  sidebarContract,
+  switchContract,
+  tableContract,
+  tabsContract,
   toastContract,
 } from "../../src/core/contracts/index.js";
 import type { ComponentCategory, ComponentStatus } from "../../src/core/types/index.js";
@@ -17,6 +25,16 @@ import {
   Button,
   type ButtonSize,
   type ButtonVariant,
+  Card,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+  type CardVariant,
+  CodeBlock,
+  CodeBlockContent,
+  CodeBlockHeader,
+  CodeBlockTitle,
   Dialog,
   DialogClose,
   DialogContent,
@@ -33,7 +51,27 @@ import {
   DropdownTrigger,
   Input,
   type InputSize,
+  Kbd,
+  Select,
+  type SelectSize,
   Separator,
+  Sidebar,
+  SidebarContent,
+  SidebarGroup,
+  SidebarGroupLabel,
+  SidebarMenu,
+  SidebarMenuItem,
+  Switch,
+  Table,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow,
+  Tabs,
+  TabsContent,
+  TabsList,
+  TabsTrigger,
   Toaster,
   toast,
 } from "../../src/frameworks/react/index.js";
@@ -871,6 +909,619 @@ export const REACT_COMPONENT_REGISTRY: readonly ComponentRegistryEntry[] = [
           type: "(message: ReactNode, options?: ToastOptions) => string | number",
           defaultValue: "—",
           description: "Imperative trigger returning the notification ID.",
+        },
+      ],
+    }),
+  },
+  {
+    name: "Card",
+    slug: "card",
+    category: "Layout",
+    status: "stable",
+    framework: "react",
+    description: cardContract.description,
+    importPath: "minion2web/react/card",
+    contract: cardContract,
+    defaultProps: {
+      variant: "default",
+      title: "Build Status",
+      description: "Isolated consumer verification passed.",
+      body: "All subpath exports and CSS tokens compiled cleanly.",
+      className: "",
+    },
+    controls: [
+      {
+        kind: "select",
+        name: "variant",
+        label: "Variant",
+        options: ["default", "subtle", "outline"],
+      },
+      { kind: "text", name: "title", label: "Title" },
+      { kind: "text", name: "description", label: "Description" },
+      { kind: "text", name: "body", label: "Body copy" },
+      { kind: "text", name: "className", label: "className", placeholder: "max-w-sm shadow-sm" },
+    ],
+    renderPreview: (props) => (
+      <Card
+        variant={asString(props.variant, "default") as CardVariant}
+        className={asString(props.className, "") || undefined}
+        style={{ width: 340, maxWidth: "100%" }}
+        data-testid="lab-preview-card"
+      >
+        <CardHeader>
+          <CardTitle>{asString(props.title, "Build Status")}</CardTitle>
+          <CardDescription>
+            {asString(props.description, "Isolated consumer verification passed.")}
+          </CardDescription>
+        </CardHeader>
+        <CardContent>
+          <p className="wb-muted">
+            {asString(props.body, "All subpath exports and CSS tokens compiled cleanly.")}
+          </p>
+        </CardContent>
+      </Card>
+    ),
+    renderStates: () => (
+      <div className="wb-states-grid wb-states-grid--wide">
+        {(["default", "subtle", "outline"] as const).map((variant) => (
+          <Card key={variant} variant={variant}>
+            <CardHeader>
+              <CardTitle>{variant}</CardTitle>
+              <CardDescription>Card variant=&quot;{variant}&quot;</CardDescription>
+            </CardHeader>
+            <CardContent>
+              <p className="wb-muted">Composable container surface.</p>
+            </CardContent>
+          </Card>
+        ))}
+      </div>
+    ),
+    generateCode: (props) => ({
+      basic: `<Card${formatJsxProps([
+        ["variant", asString(props.variant, "default")],
+        ["className", asString(props.className, "") || undefined],
+      ])}>\n  <CardHeader>\n    <CardTitle>${asString(props.title, "Build Status")}</CardTitle>\n    <CardDescription>${asString(props.description, "Isolated consumer verification passed.")}</CardDescription>\n  </CardHeader>\n  <CardContent>\n    <p>${asString(props.body, "All subpath exports and CSS tokens compiled cleanly.")}</p>\n  </CardContent>\n</Card>`,
+      customized: `<Card variant="outline" className="max-w-md rounded-xl">\n  <CardHeader>\n    <CardTitle>Release Checklist</CardTitle>\n  </CardHeader>\n</Card>`,
+      importPaths: [
+        'import { Card, CardHeader, CardTitle, CardDescription, CardContent, CardFooter } from "minion2web/react";',
+        'import { Card, CardHeader, CardTitle, CardContent } from "minion2web/react/card";',
+      ],
+      propsReference: [
+        {
+          name: "variant",
+          type: '"default" | "subtle" | "outline"',
+          defaultValue: '"default"',
+          description: "Surface fill and border style.",
+        },
+        {
+          name: "...props",
+          type: "HTMLAttributes<HTMLDivElement>",
+          defaultValue: "—",
+          description: "Forwards native HTML div attributes and refs.",
+        },
+      ],
+    }),
+  },
+  {
+    name: "Switch",
+    slug: "switch",
+    category: "Inputs",
+    status: "stable",
+    framework: "react",
+    description: switchContract.description,
+    importPath: "minion2web/react/switch",
+    contract: switchContract,
+    defaultProps: {
+      checked: true,
+      disabled: false,
+      label: "Enable strict mode",
+      className: "",
+    },
+    controls: [
+      { kind: "boolean", name: "checked", label: "Checked" },
+      { kind: "boolean", name: "disabled", label: "Disabled" },
+      { kind: "text", name: "label", label: "Label" },
+      { kind: "text", name: "className", label: "className" },
+    ],
+    renderPreview: (props) => (
+      <label
+        htmlFor="lab-preview-switch-input"
+        className="inline-flex items-center gap-2.5 cursor-pointer text-sm"
+      >
+        <Switch
+          id="lab-preview-switch-input"
+          checked={asBoolean(props.checked, true)}
+          disabled={asBoolean(props.disabled, false)}
+          className={asString(props.className, "") || undefined}
+          onChange={() => {}}
+          data-testid="lab-preview-switch"
+        />
+        <span>{asString(props.label, "Enable strict mode")}</span>
+      </label>
+    ),
+    renderStates: () => (
+      <div className="wb-states-grid">
+        <Card className="wb-state-cell">
+          <span className="wb-state-label">Unchecked</span>
+          <Switch aria-label="Unchecked switch" />
+        </Card>
+        <Card className="wb-state-cell">
+          <span className="wb-state-label">Checked</span>
+          <Switch aria-label="Checked switch" defaultChecked />
+        </Card>
+        <Card className="wb-state-cell">
+          <span className="wb-state-label">Disabled Off</span>
+          <Switch aria-label="Disabled off switch" disabled />
+        </Card>
+        <Card className="wb-state-cell">
+          <span className="wb-state-label">Disabled On</span>
+          <Switch aria-label="Disabled on switch" defaultChecked disabled />
+        </Card>
+      </div>
+    ),
+    generateCode: (props) => ({
+      basic: `<Switch${formatJsxProps([
+        ["checked", asBoolean(props.checked, true)],
+        ["disabled", asBoolean(props.disabled, false)],
+        ["className", asString(props.className, "") || undefined],
+      ])} aria-label="${asString(props.label, "Enable strict mode")}" />`,
+      customized: `<Switch defaultChecked aria-label="Notifications" />`,
+      importPaths: [
+        'import { Switch } from "minion2web/react";',
+        'import { Switch } from "minion2web/react/switch";',
+      ],
+      propsReference: [
+        {
+          name: "checked / defaultChecked",
+          type: "boolean",
+          defaultValue: "false",
+          description: "Controlled or uncontrolled toggle state.",
+        },
+        {
+          name: "...props",
+          type: 'Omit<InputHTMLAttributes<HTMLInputElement>, "type" | "role">',
+          defaultValue: "—",
+          description: "Native checkbox attributes with role='switch'.",
+        },
+      ],
+    }),
+  },
+  {
+    name: "Select",
+    slug: "select",
+    category: "Inputs",
+    status: "stable",
+    framework: "react",
+    description: selectContract.description,
+    importPath: "minion2web/react/select",
+    contract: selectContract,
+    defaultProps: {
+      size: "md",
+      invalid: false,
+      disabled: false,
+      className: "",
+    },
+    controls: [
+      { kind: "select", name: "size", label: "Size", options: ["sm", "md", "lg"] },
+      { kind: "boolean", name: "invalid", label: "Invalid" },
+      { kind: "boolean", name: "disabled", label: "Disabled" },
+      { kind: "text", name: "className", label: "className" },
+    ],
+    renderPreview: (props) => (
+      <div style={{ width: 260, maxWidth: "100%" }}>
+        <Select
+          aria-label="Target framework"
+          size={asString(props.size, "md") as SelectSize}
+          invalid={asBoolean(props.invalid, false)}
+          disabled={asBoolean(props.disabled, false)}
+          className={asString(props.className, "") || undefined}
+          defaultValue="react"
+          data-testid="lab-preview-select"
+        >
+          <option value="react">React 19</option>
+          <option value="vue">Vue (planned)</option>
+          <option value="svelte">Svelte (planned)</option>
+        </Select>
+      </div>
+    ),
+    renderStates: () => (
+      <div className="wb-states-grid wb-states-grid--wide">
+        <Card className="wb-state-cell">
+          <span className="wb-state-label">Small</span>
+          <Select size="sm" aria-label="Small select" defaultValue="a">
+            <option value="a">Option A</option>
+          </Select>
+        </Card>
+        <Card className="wb-state-cell">
+          <span className="wb-state-label">Medium</span>
+          <Select size="md" aria-label="Medium select" defaultValue="a">
+            <option value="a">Option A</option>
+          </Select>
+        </Card>
+        <Card className="wb-state-cell">
+          <span className="wb-state-label">Invalid</span>
+          <Select invalid aria-label="Invalid select" defaultValue="a">
+            <option value="a">Invalid choice</option>
+          </Select>
+        </Card>
+      </div>
+    ),
+    generateCode: (props) => ({
+      basic: `<Select${formatJsxProps([
+        ["size", asString(props.size, "md")],
+        ["invalid", asBoolean(props.invalid, false)],
+        ["disabled", asBoolean(props.disabled, false)],
+      ])} aria-label="Target framework">\n  <option value="react">React 19</option>\n</Select>`,
+      customized: `<Select className="rounded-lg">\n  <option value="stable">Stable</option>\n</Select>`,
+      importPaths: [
+        'import { Select } from "minion2web/react";',
+        'import { Select } from "minion2web/react/select";',
+      ],
+      propsReference: [
+        {
+          name: "size",
+          type: '"sm" | "md" | "lg"',
+          defaultValue: '"md"',
+          description: "Control height and padding token.",
+        },
+        {
+          name: "invalid",
+          type: "boolean",
+          defaultValue: "false",
+          description: "Applies danger border and syncs aria-invalid.",
+        },
+      ],
+    }),
+  },
+  {
+    name: "Kbd",
+    slug: "kbd",
+    category: "Data Display",
+    status: "stable",
+    framework: "react",
+    description: kbdContract.description,
+    importPath: "minion2web/react/kbd",
+    contract: kbdContract,
+    defaultProps: {
+      label: "Cmd + K",
+      className: "",
+    },
+    controls: [
+      { kind: "text", name: "label", label: "Key label" },
+      { kind: "text", name: "className", label: "className" },
+    ],
+    renderPreview: (props) => (
+      <Kbd className={asString(props.className, "") || undefined} data-testid="lab-preview-kbd">
+        {asString(props.label, "Cmd + K")}
+      </Kbd>
+    ),
+    renderStates: () => (
+      <div className="wb-states-grid">
+        {["/", "Esc", "Enter", "Shift + Tab"].map((key) => (
+          <Card key={key} className="wb-state-cell">
+            <span className="wb-state-label">Keycap</span>
+            <Kbd>{key}</Kbd>
+          </Card>
+        ))}
+      </div>
+    ),
+    generateCode: (props) => ({
+      basic: `<Kbd>${asString(props.label, "Cmd + K")}</Kbd>`,
+      customized: `<Kbd className="px-2">Ctrl + P</Kbd>`,
+      importPaths: [
+        'import { Kbd } from "minion2web/react";',
+        'import { Kbd } from "minion2web/react/kbd";',
+      ],
+      propsReference: [
+        {
+          name: "...props",
+          type: "HTMLAttributes<HTMLElement>",
+          defaultValue: "—",
+          description: "Forwards native HTML attributes to <kbd>.",
+        },
+      ],
+    }),
+  },
+  {
+    name: "Tabs",
+    slug: "tabs",
+    category: "Navigation",
+    status: "stable",
+    framework: "react",
+    description: tabsContract.description,
+    importPath: "minion2web/react/tabs",
+    contract: tabsContract,
+    defaultProps: {
+      defaultValue: "overview",
+    },
+    controls: [
+      {
+        kind: "select",
+        name: "defaultValue",
+        label: "Default tab",
+        options: ["overview", "tokens", "usage"],
+      },
+    ],
+    renderPreview: (props) => (
+      <div style={{ width: 420, maxWidth: "100%" }} data-testid="lab-preview-tabs">
+        <Card>
+          <Tabs
+            key={asString(props.defaultValue, "overview")}
+            defaultValue={asString(props.defaultValue, "overview")}
+          >
+            <TabsList aria-label="Example tabs">
+              <TabsTrigger value="overview">Overview</TabsTrigger>
+              <TabsTrigger value="tokens">Tokens</TabsTrigger>
+              <TabsTrigger value="usage">Usage</TabsTrigger>
+            </TabsList>
+            <TabsContent value="overview" style={{ padding: 16 }}>
+              <p className="wb-muted">Zero-dependency WAI-ARIA tabs with keyboard navigation.</p>
+            </TabsContent>
+            <TabsContent value="tokens" style={{ padding: 16 }}>
+              <p className="wb-muted">Styled via --m2w-border and --m2w-foreground tokens.</p>
+            </TabsContent>
+            <TabsContent value="usage" style={{ padding: 16 }}>
+              <p className="wb-muted">Supports controlled and uncontrolled state.</p>
+            </TabsContent>
+          </Tabs>
+        </Card>
+      </div>
+    ),
+    renderStates: () => (
+      <Card>
+        <Tabs defaultValue="first">
+          <TabsList aria-label="States preview tabs">
+            <TabsTrigger value="first">Active tab</TabsTrigger>
+            <TabsTrigger value="second">Inactive tab</TabsTrigger>
+            <TabsTrigger value="third" disabled>
+              Disabled
+            </TabsTrigger>
+          </TabsList>
+          <TabsContent value="first" style={{ padding: 16 }}>
+            <p className="wb-muted">Use ArrowLeft, ArrowRight, Home, or End to navigate.</p>
+          </TabsContent>
+          <TabsContent value="second" style={{ padding: 16 }}>
+            <p className="wb-muted">Second tab content.</p>
+          </TabsContent>
+        </Tabs>
+      </Card>
+    ),
+    generateCode: () => ({
+      basic: `<Tabs defaultValue="overview">\n  <TabsList>\n    <TabsTrigger value="overview">Overview</TabsTrigger>\n    <TabsTrigger value="tokens">Tokens</TabsTrigger>\n  </TabsList>\n  <TabsContent value="overview">Overview content</TabsContent>\n  <TabsContent value="tokens">Token content</TabsContent>\n</Tabs>`,
+      customized: `<Tabs value={tab} onValueChange={setTab}>...</Tabs>`,
+      importPaths: [
+        'import { Tabs, TabsList, TabsTrigger, TabsContent } from "minion2web/react";',
+        'import { Tabs, TabsList, TabsTrigger, TabsContent } from "minion2web/react/tabs";',
+      ],
+      propsReference: [
+        {
+          name: "value / defaultValue",
+          type: "string",
+          defaultValue: '""',
+          description: "Controlled or initial active tab value.",
+        },
+        {
+          name: "onValueChange",
+          type: "(value: string) => void",
+          defaultValue: "—",
+          description: "Fired when the active tab changes.",
+        },
+      ],
+    }),
+  },
+  {
+    name: "Sidebar",
+    slug: "sidebar",
+    category: "Navigation",
+    status: "stable",
+    framework: "react",
+    description: sidebarContract.description,
+    importPath: "minion2web/react/sidebar",
+    contract: sidebarContract,
+    defaultProps: {
+      activeItem: "button",
+    },
+    controls: [
+      {
+        kind: "select",
+        name: "activeItem",
+        label: "Active item",
+        options: ["button", "input", "card"],
+      },
+    ],
+    renderPreview: (props) => {
+      const active = asString(props.activeItem, "button");
+      return (
+        <div
+          style={{
+            width: 220,
+            border: "1px solid var(--m2w-border)",
+            borderRadius: 8,
+            overflow: "hidden",
+          }}
+          data-testid="lab-preview-sidebar"
+        >
+          <Sidebar aria-label="Demo sidebar" style={{ borderRight: 0 }}>
+            <SidebarContent>
+              <SidebarGroup>
+                <SidebarGroupLabel>Components</SidebarGroupLabel>
+                <SidebarMenu>
+                  <SidebarMenuItem active={active === "button"}>Button</SidebarMenuItem>
+                  <SidebarMenuItem active={active === "input"}>Input</SidebarMenuItem>
+                  <SidebarMenuItem active={active === "card"}>Card</SidebarMenuItem>
+                </SidebarMenu>
+              </SidebarGroup>
+            </SidebarContent>
+          </Sidebar>
+        </div>
+      );
+    },
+    renderStates: () => (
+      <Card style={{ maxWidth: 240, overflow: "hidden" }}>
+        <Sidebar aria-label="Sidebar states" style={{ borderRight: 0 }}>
+          <SidebarGroup>
+            <SidebarGroupLabel>Navigation</SidebarGroupLabel>
+            <SidebarMenu>
+              <SidebarMenuItem active>Active item</SidebarMenuItem>
+              <SidebarMenuItem>Default item</SidebarMenuItem>
+            </SidebarMenu>
+          </SidebarGroup>
+        </Sidebar>
+      </Card>
+    ),
+    generateCode: () => ({
+      basic: `<Sidebar aria-label="Components">\n  <SidebarContent>\n    <SidebarGroup>\n      <SidebarGroupLabel>General</SidebarGroupLabel>\n      <SidebarMenu>\n        <SidebarMenuItem active>Button</SidebarMenuItem>\n        <SidebarMenuItem>Input</SidebarMenuItem>\n      </SidebarMenu>\n    </SidebarGroup>\n  </SidebarContent>\n</Sidebar>`,
+      customized: `<Sidebar className="w-64">...</Sidebar>`,
+      importPaths: [
+        'import { Sidebar, SidebarHeader, SidebarContent, SidebarGroup, SidebarGroupLabel, SidebarMenu, SidebarMenuItem } from "minion2web/react";',
+        'import { Sidebar, SidebarMenuItem } from "minion2web/react/sidebar";',
+      ],
+      propsReference: [
+        {
+          name: "SidebarMenuItem.active",
+          type: "boolean",
+          defaultValue: "false",
+          description: 'Applies active indicator styling and aria-current="page".',
+        },
+      ],
+    }),
+  },
+  {
+    name: "Table",
+    slug: "table",
+    category: "Data Display",
+    status: "stable",
+    framework: "react",
+    description: tableContract.description,
+    importPath: "minion2web/react/table",
+    contract: tableContract,
+    defaultProps: {},
+    controls: [],
+    renderPreview: () => (
+      <div style={{ width: 480, maxWidth: "100%" }} data-testid="lab-preview-table">
+        <Table>
+          <TableHeader>
+            <TableRow>
+              <TableHead>Component</TableHead>
+              <TableHead>Category</TableHead>
+              <TableHead>Status</TableHead>
+            </TableRow>
+          </TableHeader>
+          <TableBody>
+            <TableRow>
+              <TableCell>Button</TableCell>
+              <TableCell>General</TableCell>
+              <TableCell>
+                <Badge variant="success" size="sm">
+                  stable
+                </Badge>
+              </TableCell>
+            </TableRow>
+            <TableRow>
+              <TableCell>Tabs</TableCell>
+              <TableCell>Navigation</TableCell>
+              <TableCell>
+                <Badge variant="success" size="sm">
+                  stable
+                </Badge>
+              </TableCell>
+            </TableRow>
+          </TableBody>
+        </Table>
+      </div>
+    ),
+    renderStates: () => (
+      <Table>
+        <TableHeader>
+          <TableRow>
+            <TableHead>Name</TableHead>
+            <TableHead>Export</TableHead>
+          </TableRow>
+        </TableHeader>
+        <TableBody>
+          <TableRow>
+            <TableCell>Card</TableCell>
+            <TableCell className="wb-mono">minion2web/react/card</TableCell>
+          </TableRow>
+          <TableRow>
+            <TableCell>Switch</TableCell>
+            <TableCell className="wb-mono">minion2web/react/switch</TableCell>
+          </TableRow>
+        </TableBody>
+      </Table>
+    ),
+    generateCode: () => ({
+      basic: `<Table>\n  <TableHeader>\n    <TableRow>\n      <TableHead>Component</TableHead>\n      <TableHead>Status</TableHead>\n    </TableRow>\n  </TableHeader>\n  <TableBody>\n    <TableRow>\n      <TableCell>Button</TableCell>\n      <TableCell>stable</TableCell>\n    </TableRow>\n  </TableBody>\n</Table>`,
+      customized: `<Table className="text-xs">...</Table>`,
+      importPaths: [
+        'import { Table, TableHeader, TableBody, TableRow, TableHead, TableCell } from "minion2web/react";',
+        'import { Table, TableHeader, TableBody, TableRow, TableHead, TableCell } from "minion2web/react/table";',
+      ],
+      propsReference: [
+        {
+          name: "...props",
+          type: "TableHTMLAttributes<HTMLTableElement>",
+          defaultValue: "—",
+          description: "Forwards native HTML table attributes inside a scroll wrapper.",
+        },
+      ],
+    }),
+  },
+  {
+    name: "CodeBlock",
+    slug: "code-block",
+    category: "Data Display",
+    status: "stable",
+    framework: "react",
+    description: codeBlockContract.description,
+    importPath: "minion2web/react/code-block",
+    contract: codeBlockContract,
+    defaultProps: {
+      title: "Imports",
+      code: 'import { Button } from "minion2web/react/button";',
+    },
+    controls: [
+      { kind: "text", name: "title", label: "Header title" },
+      { kind: "text", name: "code", label: "Code content" },
+    ],
+    renderPreview: (props) => (
+      <div style={{ width: 460, maxWidth: "100%" }} data-testid="lab-preview-code-block">
+        <CodeBlock>
+          <CodeBlockHeader>
+            <CodeBlockTitle>{asString(props.title, "Imports")}</CodeBlockTitle>
+          </CodeBlockHeader>
+          <CodeBlockContent>
+            {asString(props.code, 'import { Button } from "minion2web/react/button";')}
+          </CodeBlockContent>
+        </CodeBlock>
+      </div>
+    ),
+    renderStates: () => (
+      <div className="wb-stack">
+        <CodeBlock>
+          <CodeBlockHeader>
+            <CodeBlockTitle>With header</CodeBlockTitle>
+          </CodeBlockHeader>
+          <CodeBlockContent>{'import { Card } from "minion2web/react/card";'}</CodeBlockContent>
+        </CodeBlock>
+        <CodeBlock>
+          <CodeBlockContent>bun run dev</CodeBlockContent>
+        </CodeBlock>
+      </div>
+    ),
+    generateCode: (props) => ({
+      basic: `<CodeBlock>\n  <CodeBlockHeader>\n    <CodeBlockTitle>${asString(props.title, "Imports")}</CodeBlockTitle>\n  </CodeBlockHeader>\n  <CodeBlockContent>${asString(props.code, 'import { Button } from "minion2web/react/button";')}</CodeBlockContent>\n</CodeBlock>`,
+      customized: `<CodeBlock>\n  <CodeBlockContent>bun run test</CodeBlockContent>\n</CodeBlock>`,
+      importPaths: [
+        'import { CodeBlock, CodeBlockHeader, CodeBlockTitle, CodeBlockContent } from "minion2web/react";',
+        'import { CodeBlock, CodeBlockContent } from "minion2web/react/code-block";',
+      ],
+      propsReference: [
+        {
+          name: "...props",
+          type: "HTMLAttributes<HTMLDivElement>",
+          defaultValue: "—",
+          description: "Forwards native HTML attributes to the code panel wrapper.",
         },
       ],
     }),

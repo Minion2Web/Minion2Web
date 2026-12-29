@@ -1,0 +1,64 @@
+@layer components {
+  :where(.m2w-switch) {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    width: 2.25rem;
+    height: 1.25rem;
+    padding: 2px;
+    border: 1px solid var(--m2w-border-strong);
+    border-radius: var(--m2w-radius-full);
+    background-color: var(--m2w-surface-subtle);
+    flex-shrink: 0;
+    vertical-align: middle;
+    transition:
+      background-color var(--m2w-duration-fast) var(--m2w-ease-out),
+      border-color var(--m2w-duration-fast) var(--m2w-ease-out);
+  }
+
+  :where(.m2w-switch--checked) {
+    background-color: var(--m2w-primary);
+    border-color: var(--m2w-primary);
+  }
+
+  :where(.m2w-switch--disabled) {
+    opacity: 0.52;
+  }
+
+  :where(.m2w-switch__input) {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    opacity: 0;
+    cursor: pointer;
+  }
+
+  :where(.m2w-switch__input:disabled) {
+    cursor: not-allowed;
+  }
+
+  :where(.m2w-switch__thumb) {
+    display: block;
+    width: 0.875rem;
+    height: 0.875rem;
+    border-radius: var(--m2w-radius-full);
+    background-color: var(--m2w-muted-foreground);
+    pointer-events: none;
+    transform: translateX(0);
+    transition:
+      transform var(--m2w-duration-fast) var(--m2w-ease-out),
+      background-color var(--m2w-duration-fast) var(--m2w-ease-out);
+  }
+
+  :where(.m2w-switch--checked .m2w-switch__thumb) {
+    transform: translateX(1rem);
+    background-color: var(--m2w-primary-foreground);
+  }
+
+  :where(.m2w-switch:has(.m2w-switch__input:focus-visible)) {
+    box-shadow: var(--m2w-focus-ring);
+  }
+}

@@ -1,0 +1,19 @@
+@layer components {
+  :where(.m2w-kbd) {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 1.25rem;
+    height: 1.25rem;
+    padding-inline: 0.3125rem;
+    border: 1px solid var(--m2w-border-strong);
+    border-radius: var(--m2w-radius-sm);
+    background-color: var(--m2w-surface-subtle);
+    color: var(--m2w-foreground);
+    font-family: var(--m2w-font-mono);
+    font-size: 0.6875rem;
+    font-weight: var(--m2w-weight-semibold);
+    line-height: 1;
+    white-space: nowrap;
+  }
+}

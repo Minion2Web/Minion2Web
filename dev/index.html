@@ -4,6 +4,14 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Minion2Web — Internal Development Laboratory</title>
+    <script>
+      try {
+        var t = localStorage.getItem("m2w-workbench-theme");
+        if (t === "dark" || t === "light") {
+          document.documentElement.setAttribute("data-theme", t);
+        }
+      } catch (_e) {}
+    </script>
   </head>
   <body>
     <div id="root"></div>

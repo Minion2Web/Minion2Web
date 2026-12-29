@@ -56,6 +56,62 @@ const COMPONENT_METADATA = {
     utils: ["cn"],
     styles: ["toast.styles.css"],
   },
+  card: {
+    name: "Card",
+    category: "Layout",
+    dependencies: ["clsx", "tailwind-merge", "class-variance-authority"],
+    utils: ["cn"],
+    styles: ["card.styles.css"],
+  },
+  switch: {
+    name: "Switch",
+    category: "Inputs",
+    dependencies: ["clsx", "tailwind-merge"],
+    utils: ["cn"],
+    styles: ["switch.styles.css"],
+  },
+  select: {
+    name: "Select",
+    category: "Inputs",
+    dependencies: ["clsx", "tailwind-merge", "class-variance-authority"],
+    utils: ["cn", "types"],
+    styles: ["select.styles.css"],
+  },
+  kbd: {
+    name: "Kbd",
+    category: "Data Display",
+    dependencies: ["clsx", "tailwind-merge"],
+    utils: ["cn"],
+    styles: ["kbd.styles.css"],
+  },
+  tabs: {
+    name: "Tabs",
+    category: "Navigation",
+    dependencies: ["clsx", "tailwind-merge"],
+    utils: ["cn"],
+    styles: ["tabs.styles.css"],
+  },
+  sidebar: {
+    name: "Sidebar",
+    category: "Navigation",
+    dependencies: ["clsx", "tailwind-merge"],
+    utils: ["cn"],
+    styles: ["sidebar.styles.css"],
+  },
+  table: {
+    name: "Table",
+    category: "Data Display",
+    dependencies: ["clsx", "tailwind-merge"],
+    utils: ["cn"],
+    styles: ["table.styles.css"],
+  },
+  "code-block": {
+    name: "CodeBlock",
+    category: "Data Display",
+    dependencies: ["clsx", "tailwind-merge"],
+    utils: ["cn"],
+    styles: ["code-block.styles.css"],
+  },
 };
 
 export function buildRegistry() {

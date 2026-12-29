@@ -1,0 +1,96 @@
+@layer components {
+  :where(.m2w-sidebar) {
+    display: flex;
+    flex-direction: column;
+    gap: var(--m2w-space-3);
+    padding: var(--m2w-space-3);
+    border-right: 1px solid var(--m2w-border);
+    background-color: var(--m2w-surface);
+    color: var(--m2w-foreground);
+    font-family: var(--m2w-font-sans);
+  }
+
+  :where(.m2w-sidebar__header) {
+    display: flex;
+    flex-direction: column;
+    gap: var(--m2w-space-2);
+  }
+
+  :where(.m2w-sidebar__content) {
+    display: flex;
+    flex-direction: column;
+    gap: var(--m2w-space-3);
+    flex: 1;
+    min-height: 0;
+  }
+
+  :where(.m2w-sidebar__group) {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  :where(.m2w-sidebar__group-label) {
+    padding: 0.375rem 0.5rem 0.25rem;
+    font-size: 0.65625rem;
+    font-weight: var(--m2w-weight-semibold);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--m2w-muted-foreground);
+  }
+
+  :where(.m2w-sidebar__menu) {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  :where(.m2w-sidebar__item) {
+    position: relative;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--m2w-space-2);
+    padding: 0.4375rem 0.625rem;
+    border: 0;
+    border-radius: var(--m2w-radius-md);
+    background: transparent;
+    color: var(--m2w-muted-foreground);
+    font-family: inherit;
+    font-size: var(--m2w-text-sm);
+    font-weight: var(--m2w-weight-medium);
+    text-align: left;
+    cursor: pointer;
+    transition:
+      background-color var(--m2w-duration-fast) var(--m2w-ease-out),
+      color var(--m2w-duration-fast) var(--m2w-ease-out);
+  }
+
+  :where(.m2w-sidebar__item:hover:not(:disabled)) {
+    background-color: var(--m2w-surface-subtle);
+    color: var(--m2w-foreground);
+  }
+
+  :where(.m2w-sidebar__item:focus-visible) {
+    outline: none;
+    box-shadow: var(--m2w-focus-ring);
+  }
+
+  :where(.m2w-sidebar__item--active) {
+    background-color: var(--m2w-surface-subtle);
+    color: var(--m2w-foreground);
+    font-weight: var(--m2w-weight-semibold);
+  }
+
+  :where(.m2w-sidebar__item--active::before) {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 6px;
+    bottom: 6px;
+    width: 2.5px;
+    border-radius: 2px;
+    background-color: var(--m2w-primary);
+  }
+}

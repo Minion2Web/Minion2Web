@@ -26,6 +26,32 @@ Planned future frameworks: Angular, Vue, Svelte, Solid, Lit / Web Components, an
 
 ## Usage
 
+### Option A: Copy-Owned Components via CLI (`m2w.config.json`)
+
+Copy only the components you need into your own project folder and install only their required dependencies:
+
+```bash
+bunx minion2web init
+bunx minion2web add button input
+bunx minion2web list
+```
+
+`init` generates `m2w.config.json` in your project root:
+
+```json
+{
+  "framework": "react",
+  "typescript": true,
+  "componentsDir": "src/components/m2w",
+  "utilsDir": "src/lib/m2w",
+  "stylesDir": "src/styles/m2w"
+}
+```
+
+Adding `button` installs only `clsx`, `tailwind-merge`, and `class-variance-authority`. Heavy primitives (`@radix-ui/react-dialog`, `@radix-ui/react-dropdown-menu`, `sonner`) are installed only when you add `dialog`, `dropdown`, or `toast`.
+
+### Option B: Compiled Package Imports
+
 ```tsx
 import "minion2web/react/styles.css";
 import { Button } from "minion2web/react";

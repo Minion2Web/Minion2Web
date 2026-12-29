@@ -1,7 +1,8 @@
 import { execFileSync } from "node:child_process";
-import { mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { chmodSync, cpSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
+import { buildRegistry } from "./build-registry.mjs";
 
 const __dirname = fileURLToPath(new URL(".", import.meta.url));
 const repoRoot = resolve(__dirname, "../..");
@@ -49,6 +50,14 @@ writeFileSync(resolve(distDir, "styles.css"), `${compiledStyles.trim()}\n`, "utf
 const compiledTokens = bundleCssFile(resolve(repoRoot, "src/tokens/index.css"));
 writeFileSync(resolve(distDir, "tokens.css"), `${compiledTokens.trim()}\n`, "utf8");
 
+console.log("[build] Building CLI and component source registry...");
+const cliOutDir = resolve(distDir, "cli");
+mkdirSync(cliOutDir, { recursive: true });
+const cliOutPath = resolve(cliOutDir, "index.js");
+cpSync(resolve(repoRoot, "scripts/cli/index.mjs"), cliOutPath);
+chmodSync(cliOutPath, 0o755);
+buildRegistry();
+
 console.log(
-  "[build] Library build complete: dist/styles.css, dist/tokens.css, ESM modules & .d.ts",
+  "[build] Library build complete: dist/styles.css, dist/tokens.css, dist/cli, dist/registry, ESM modules & .d.ts",
 );

@@ -45,11 +45,11 @@ jobs:
       - name: Typecheck
         run: bun run typecheck
 
-      - name: Unit, Component, Integration & Accessibility Tests
-        run: bun run test
-
       - name: Production Library Build
         run: bun run build
+
+      - name: Unit, Component, Integration & Accessibility Tests
+        run: bun run test
 
       - name: Package Archive & Isolated Consumer Validation
         run: bun run package:check

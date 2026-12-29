@@ -24,3 +24,8 @@
 
 - **Decision**: Run all runtime and bundle benchmarks against production minified builds (`dist/` + Vite production fixture) in an isolated Playwright Chromium context, reporting Browser Performance API timings separately from React Profiler metrics.
 - **Rationale**: Development-mode React timings do not represent production performance, and React Profiler durations exclude browser layout/paint overhead.
+
+## ADR-006: Dual Distribution Mode & Optional Peer Dependencies
+
+- **Decision**: Support both compiled npm imports (`minion2web/react/*`) and a shadcn-style source-copy CLI (`minion2web init` / `minion2web add <component>` configured via `m2w.config.json`), backed by a generated `dist/registry/` manifest built from `src/`. Move heavy component-specific primitives (`@radix-ui/react-dialog`, `@radix-ui/react-dropdown-menu`, `sonner`) into optional `peerDependencies` (`peerDependenciesMeta`).
+- **Rationale**: Prevents `node_modules` bloat for consumers who only need leaf components (or future non-React frameworks), lets teams own and customize copied component source directly, and keeps compiled package mode available without duplicating component source.

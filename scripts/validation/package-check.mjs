@@ -144,14 +144,24 @@ async function runPackageCheck() {
 
     assert(archivedSet.has("dist/styles.css"), "Compiled dist/styles.css missing from tarball");
     assert(archivedSet.has("dist/tokens.css"), "Compiled dist/tokens.css missing from tarball");
+    assert(
+      archivedSet.has("dist/cli/index.js"),
+      "CLI entry dist/cli/index.js missing from tarball",
+    );
+    assert(
+      archivedSet.has("dist/registry/manifest.json"),
+      "Registry manifest dist/registry/manifest.json missing from tarball",
+    );
 
     console.log("[package:check] 4. Checking runtime dependencies and core boundary...");
     const allowedExternals = new Set([
       ...Object.keys(pkg.dependencies || {}),
       ...Object.keys(pkg.peerDependencies || {}),
     ]);
-    const distFiles = collectFiles(resolve(repoRoot, "dist")).filter((f) => f.endsWith(".js"));
-    const importRegex = /(?:import|export)\s+(?:[^"']+from\s+)?["']([^"']+)["']/g;
+    const distFiles = collectFiles(resolve(repoRoot, "dist")).filter(
+      (f) => f.endsWith(".js") && !f.includes(`${resolve(repoRoot, "dist/registry")}`),
+    );
+    const importRegex = /^(?:import|export)\s+(?:[^"']+from\s+)?["']([^"']+)["']/gm;
 
     for (const file of distFiles) {
       const content = readFileSync(file, "utf8");

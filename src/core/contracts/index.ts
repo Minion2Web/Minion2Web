@@ -205,6 +205,184 @@ export const toastContract: ComponentContract = {
   ],
 };
 
+export const cardContract: ComponentContract = {
+  slug: "card",
+  name: "Card",
+  category: "Layout",
+  description:
+    "Surface container primitive with composable header, title, description, content, and footer slots.",
+  accessibility: {
+    role: "generic container (native <div>)",
+    ariaAttributes: ["aria-label", "aria-labelledby"],
+    keyboardInteractions: [],
+    wcagNotes:
+      "Use semantic headings inside CardTitle and preserve clear foreground contrast against --m2w-surface.",
+  },
+  tokensUsed: ["--m2w-surface", "--m2w-border", "--m2w-border-strong", "--m2w-radius-lg"],
+};
+
+export const switchContract: ComponentContract = {
+  slug: "switch",
+  name: "Switch",
+  category: "Inputs",
+  description:
+    "Accessible binary toggle switch built on a native checkbox input with role='switch' semantics.",
+  accessibility: {
+    role: "switch (native <input type='checkbox' role='switch'>)",
+    ariaAttributes: ["aria-checked", "aria-label", "aria-labelledby", "aria-describedby"],
+    keyboardInteractions: [
+      { key: "Space", description: "Toggles the switch state when focused." },
+      { key: "Tab", description: "Moves focus to and from the switch control." },
+    ],
+    wcagNotes:
+      "Always pair with a visible <label htmlFor> or aria-label. Provides a clear focus-visible ring and state contrast.",
+  },
+  tokensUsed: [
+    "--m2w-primary",
+    "--m2w-primary-foreground",
+    "--m2w-border-strong",
+    "--m2w-focus-ring",
+  ],
+};
+
+export const selectContract: ComponentContract = {
+  slug: "select",
+  name: "Select",
+  category: "Inputs",
+  description:
+    "Styled native select dropdown supporting size tokens, invalid state synchronization, and full HTML select forwarding.",
+  accessibility: {
+    role: "combobox (native <select>)",
+    ariaAttributes: ["aria-invalid", "aria-label", "aria-labelledby", "aria-describedby"],
+    keyboardInteractions: [
+      { key: "ArrowUp / ArrowDown", description: "Changes or navigates the selected option." },
+      { key: "Space / Enter", description: "Opens the native option menu when focused." },
+      { key: "Tab", description: "Moves focus to and from the select control." },
+    ],
+    wcagNotes:
+      "Always pair with a visible <label htmlFor> or aria-label. Retains native OS/mobile accessibility behavior.",
+  },
+  tokensUsed: [
+    "--m2w-surface",
+    "--m2w-foreground",
+    "--m2w-border-strong",
+    "--m2w-danger",
+    "--m2w-radius-md",
+    "--m2w-focus-ring",
+  ],
+};
+
+export const kbdContract: ComponentContract = {
+  slug: "kbd",
+  name: "Kbd",
+  category: "Data Display",
+  description: "Inline physical keycap element for displaying keyboard shortcuts.",
+  accessibility: {
+    role: "native <kbd>",
+    ariaAttributes: ["aria-label"],
+    keyboardInteractions: [],
+    wcagNotes: "Uses the native <kbd> element for semantic keyboard shortcut hints.",
+  },
+  tokensUsed: [
+    "--m2w-surface-subtle",
+    "--m2w-foreground",
+    "--m2w-border-strong",
+    "--m2w-font-mono",
+    "--m2w-radius-sm",
+  ],
+};
+
+export const tabsContract: ComponentContract = {
+  slug: "tabs",
+  name: "Tabs",
+  category: "Navigation",
+  description:
+    "Accessible tabbed interface built in-house with roving tabindex and full Arrow/Home/End keyboard navigation.",
+  accessibility: {
+    role: "tablist / tab / tabpanel",
+    ariaAttributes: ["aria-selected", "aria-controls", "aria-labelledby", "aria-orientation"],
+    keyboardInteractions: [
+      { key: "ArrowRight / ArrowLeft", description: "Moves focus between tab triggers." },
+      { key: "Home / End", description: "Moves focus to the first or last tab trigger." },
+      { key: "Tab", description: "Moves focus from the active tab into its tab panel." },
+    ],
+    wcagNotes:
+      "Links triggers and panels with deterministic IDs and supports both controlled and uncontrolled usage.",
+  },
+  tokensUsed: ["--m2w-surface", "--m2w-foreground", "--m2w-muted-foreground", "--m2w-border"],
+};
+
+export const sidebarContract: ComponentContract = {
+  slug: "sidebar",
+  name: "Sidebar",
+  category: "Navigation",
+  description:
+    "Composable vertical navigation rail primitives for application layouts and component explorers.",
+  accessibility: {
+    role: "complementary / navigation (native <aside>)",
+    ariaAttributes: ["aria-label", "aria-current"],
+    keyboardInteractions: [
+      { key: "Tab", description: "Moves focus sequentially through sidebar items." },
+      { key: "Enter / Space", description: "Activates the focused navigation item." },
+    ],
+    wcagNotes:
+      "Provide an accessible aria-label on Sidebar; active items automatically emit aria-current='page'.",
+  },
+  tokensUsed: [
+    "--m2w-surface",
+    "--m2w-surface-subtle",
+    "--m2w-foreground",
+    "--m2w-muted-foreground",
+    "--m2w-border",
+  ],
+};
+
+export const tableContract: ComponentContract = {
+  slug: "table",
+  name: "Table",
+  category: "Data Display",
+  description:
+    "Responsive semantic data table primitives with crisp borders, header hierarchy, and subtle row hover.",
+  accessibility: {
+    role: "table / row / columnheader / cell (native HTML table)",
+    ariaAttributes: ["aria-label", "aria-labelledby"],
+    keyboardInteractions: [],
+    wcagNotes:
+      "Uses native <table>, <thead>, <tbody>, <th>, and <td> elements with horizontal scroll containment.",
+  },
+  tokensUsed: [
+    "--m2w-surface",
+    "--m2w-surface-subtle",
+    "--m2w-foreground",
+    "--m2w-muted-foreground",
+    "--m2w-border",
+    "--m2w-radius-lg",
+  ],
+};
+
+export const codeBlockContract: ComponentContract = {
+  slug: "code-block",
+  name: "CodeBlock",
+  category: "Data Display",
+  description:
+    "Structured monospace code panel with optional header bar, title label, and action slot.",
+  accessibility: {
+    role: "figure / preformatted code (<pre><code>)",
+    ariaAttributes: ["aria-label"],
+    keyboardInteractions: [],
+    wcagNotes:
+      "Renders scrollable monospace code inside <pre><code> while preserving keyboard scroll access.",
+  },
+  tokensUsed: [
+    "--m2w-surface",
+    "--m2w-surface-subtle",
+    "--m2w-foreground",
+    "--m2w-border",
+    "--m2w-font-mono",
+    "--m2w-radius-lg",
+  ],
+};
+
 export const COMPONENT_CONTRACTS: Readonly<Record<string, ComponentContract>> = {
   button: buttonContract,
   input: inputContract,
@@ -213,4 +391,12 @@ export const COMPONENT_CONTRACTS: Readonly<Record<string, ComponentContract>> = 
   dialog: dialogContract,
   dropdown: dropdownContract,
   toast: toastContract,
+  card: cardContract,
+  switch: switchContract,
+  select: selectContract,
+  kbd: kbdContract,
+  tabs: tabsContract,
+  sidebar: sidebarContract,
+  table: tableContract,
+  "code-block": codeBlockContract,
 };

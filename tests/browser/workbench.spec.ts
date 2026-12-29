@@ -103,6 +103,10 @@ test.describe("Internal Development Laboratory E2E", () => {
 
     await page.getByTestId("theme-toggle").click();
     await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
+    await expect(page.locator(".wb-inspector-body .m2w-button--outline")).toHaveCSS(
+      "color",
+      "rgb(244, 244, 245)",
+    );
 
     const darkAudit = await page.evaluate(async () => {
       const axeGlobal = (

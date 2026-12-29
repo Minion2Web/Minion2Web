@@ -4,6 +4,7 @@ export type WorkbenchRoute =
   | { readonly kind: "frameworks" }
   | { readonly kind: "react-explorer" }
   | { readonly kind: "react-component"; readonly slug: string }
+  | { readonly kind: "react-component-preview"; readonly slug: string }
   | { readonly kind: "not-found"; readonly pathname: string };
 
 export function parsePathname(pathname: string): WorkbenchRoute {
@@ -18,9 +19,13 @@ export function parsePathname(pathname: string): WorkbenchRoute {
   }
 
   if (clean.startsWith("/react/")) {
-    const slug = clean.slice("/react/".length);
-    if (slug && !slug.includes("/")) {
-      return { kind: "react-component", slug };
+    const rest = clean.slice("/react/".length);
+    const segments = rest.split("/").filter(Boolean);
+    if (segments.length === 1 && segments[0]) {
+      return { kind: "react-component", slug: segments[0] };
+    }
+    if (segments.length === 2 && segments[0] && segments[1] === "preview") {
+      return { kind: "react-component-preview", slug: segments[0] };
     }
   }
 

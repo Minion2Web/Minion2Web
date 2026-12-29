@@ -1,0 +1,104 @@
+@layer components {
+  :where(.m2w-code-block) {
+    --m2w-tok-comment: #6a737d;
+    --m2w-tok-string: #116329;
+    --m2w-tok-keyword: #953800;
+    --m2w-tok-tag: #0550ae;
+    --m2w-tok-attr: #6639ba;
+    --m2w-tok-number: #b35900;
+    --m2w-tok-punct: #57606a;
+
+    border: 1px solid var(--m2w-border);
+    border-radius: var(--m2w-radius-lg);
+    overflow: hidden;
+    background-color: var(--m2w-surface);
+  }
+
+  :where([data-theme="dark"] .m2w-code-block),
+  :where(.dark .m2w-code-block) {
+    --m2w-tok-comment: #8b949e;
+    --m2w-tok-string: #7ee787;
+    --m2w-tok-keyword: #ff7b72;
+    --m2w-tok-tag: #79c0ff;
+    --m2w-tok-attr: #d2a8ff;
+    --m2w-tok-number: #ffa657;
+    --m2w-tok-punct: #8b949e;
+  }
+
+  :where(.m2w-code-block__header) {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--m2w-space-3);
+    padding: 0.5rem 0.875rem;
+    border-bottom: 1px solid var(--m2w-border);
+    background-color: var(--m2w-surface-subtle);
+  }
+
+  :where(.m2w-code-block__title) {
+    font-family: var(--m2w-font-mono);
+    font-size: 0.6875rem;
+    font-weight: var(--m2w-weight-semibold);
+    color: var(--m2w-muted-foreground);
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+
+  :where(.m2w-code-block__pre) {
+    margin: 0;
+    padding: 0.875rem 1rem;
+    background-color: var(--m2w-surface);
+    color: var(--m2w-foreground);
+    font-family: var(--m2w-font-mono);
+    font-size: 0.78125rem;
+    line-height: 1.6;
+    overflow-x: auto;
+  }
+
+  :where(.m2w-code-block__code) {
+    font-family: var(--m2w-font-mono);
+    font-size: inherit;
+    font-variant-ligatures: none;
+  }
+
+  :where(.m2w-tok--comment),
+  :where(.m2w-tok--string),
+  :where(.m2w-tok--keyword),
+  :where(.m2w-tok--tag),
+  :where(.m2w-tok--attr),
+  :where(.m2w-tok--number),
+  :where(.m2w-tok--punct) {
+    font-family: var(--m2w-font-mono);
+  }
+
+  :where(.m2w-tok--comment) {
+    color: var(--m2w-tok-comment);
+    font-style: italic;
+  }
+
+  :where(.m2w-tok--string) {
+    color: var(--m2w-tok-string);
+  }
+
+  :where(.m2w-tok--keyword) {
+    color: var(--m2w-tok-keyword);
+    font-weight: 500;
+  }
+
+  :where(.m2w-tok--tag) {
+    color: var(--m2w-tok-tag);
+    font-weight: 500;
+  }
+
+  :where(.m2w-tok--attr) {
+    color: var(--m2w-tok-attr);
+  }
+
+  :where(.m2w-tok--number) {
+    color: var(--m2w-tok-number);
+  }
+
+  :where(.m2w-tok--punct) {
+    color: var(--m2w-tok-punct);
+  }
+}

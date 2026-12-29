@@ -11,3 +11,11 @@
 @import "../frameworks/react/components/dialog/dialog.styles.css";
 @import "../frameworks/react/components/dropdown/dropdown.styles.css";
 @import "../frameworks/react/components/toast/toast.styles.css";
+@import "../frameworks/react/components/card/card.styles.css";
+@import "../frameworks/react/components/switch/switch.styles.css";
+@import "../frameworks/react/components/select/select.styles.css";
+@import "../frameworks/react/components/kbd/kbd.styles.css";
+@import "../frameworks/react/components/tabs/tabs.styles.css";
+@import "../frameworks/react/components/sidebar/sidebar.styles.css";
+@import "../frameworks/react/components/table/table.styles.css";
+@import "../frameworks/react/components/code-block/code-block.styles.css";

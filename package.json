@@ -60,6 +60,38 @@
       "types": "./dist/frameworks/react/components/toast/index.d.ts",
       "import": "./dist/frameworks/react/components/toast/index.js"
     },
+    "./react/card": {
+      "types": "./dist/frameworks/react/components/card/index.d.ts",
+      "import": "./dist/frameworks/react/components/card/index.js"
+    },
+    "./react/switch": {
+      "types": "./dist/frameworks/react/components/switch/index.d.ts",
+      "import": "./dist/frameworks/react/components/switch/index.js"
+    },
+    "./react/select": {
+      "types": "./dist/frameworks/react/components/select/index.d.ts",
+      "import": "./dist/frameworks/react/components/select/index.js"
+    },
+    "./react/kbd": {
+      "types": "./dist/frameworks/react/components/kbd/index.d.ts",
+      "import": "./dist/frameworks/react/components/kbd/index.js"
+    },
+    "./react/tabs": {
+      "types": "./dist/frameworks/react/components/tabs/index.d.ts",
+      "import": "./dist/frameworks/react/components/tabs/index.js"
+    },
+    "./react/sidebar": {
+      "types": "./dist/frameworks/react/components/sidebar/index.d.ts",
+      "import": "./dist/frameworks/react/components/sidebar/index.js"
+    },
+    "./react/table": {
+      "types": "./dist/frameworks/react/components/table/index.d.ts",
+      "import": "./dist/frameworks/react/components/table/index.js"
+    },
+    "./react/code-block": {
+      "types": "./dist/frameworks/react/components/code-block/index.d.ts",
+      "import": "./dist/frameworks/react/components/code-block/index.js"
+    },
     "./styles.css": "./dist/styles.css",
     "./react/styles.css": "./dist/styles.css",
     "./tokens.css": "./dist/tokens.css",

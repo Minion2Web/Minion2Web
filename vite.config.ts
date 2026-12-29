@@ -60,6 +60,38 @@ export default defineConfig({
           __dirname,
           "src/frameworks/react/components/toast/index.ts",
         ),
+        "frameworks/react/components/card/index": resolve(
+          __dirname,
+          "src/frameworks/react/components/card/index.ts",
+        ),
+        "frameworks/react/components/switch/index": resolve(
+          __dirname,
+          "src/frameworks/react/components/switch/index.ts",
+        ),
+        "frameworks/react/components/select/index": resolve(
+          __dirname,
+          "src/frameworks/react/components/select/index.ts",
+        ),
+        "frameworks/react/components/kbd/index": resolve(
+          __dirname,
+          "src/frameworks/react/components/kbd/index.ts",
+        ),
+        "frameworks/react/components/tabs/index": resolve(
+          __dirname,
+          "src/frameworks/react/components/tabs/index.ts",
+        ),
+        "frameworks/react/components/sidebar/index": resolve(
+          __dirname,
+          "src/frameworks/react/components/sidebar/index.ts",
+        ),
+        "frameworks/react/components/table/index": resolve(
+          __dirname,
+          "src/frameworks/react/components/table/index.ts",
+        ),
+        "frameworks/react/components/code-block/index": resolve(
+          __dirname,
+          "src/frameworks/react/components/code-block/index.ts",
+        ),
       },
       formats: ["es"],
     },

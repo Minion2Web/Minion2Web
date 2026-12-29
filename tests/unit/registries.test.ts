@@ -32,6 +32,10 @@ describe("Framework and component registries", () => {
     expect(parsePathname("/")).toEqual({ kind: "frameworks" });
     expect(parsePathname("/react")).toEqual({ kind: "react-explorer" });
     expect(parsePathname("/react/button")).toEqual({ kind: "react-component", slug: "button" });
+    expect(parsePathname("/react/button/preview")).toEqual({
+      kind: "react-component-preview",
+      slug: "button",
+    });
     expect(parsePathname("/unknown/route")).toEqual({
       kind: "not-found",
       pathname: "/unknown/route",

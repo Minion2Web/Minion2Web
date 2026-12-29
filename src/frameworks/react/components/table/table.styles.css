@@ -1,0 +1,48 @@
+@layer components {
+  :where(.m2w-table-wrap) {
+    width: 100%;
+    border: 1px solid var(--m2w-border);
+    border-radius: var(--m2w-radius-lg);
+    overflow-x: auto;
+    background-color: var(--m2w-surface);
+  }
+
+  :where(.m2w-table) {
+    width: 100%;
+    border-collapse: collapse;
+    background-color: var(--m2w-surface);
+    color: var(--m2w-foreground);
+    font-family: var(--m2w-font-sans);
+    font-size: var(--m2w-text-sm);
+  }
+
+  :where(.m2w-table__head),
+  :where(.m2w-table__cell) {
+    padding: 0.75rem 1rem;
+    border-bottom: 1px solid var(--m2w-border);
+    text-align: left;
+    vertical-align: middle;
+  }
+
+  :where(.m2w-table__head) {
+    background-color: var(--m2w-surface-subtle);
+    color: var(--m2w-muted-foreground);
+    font-size: 0.6875rem;
+    font-weight: var(--m2w-weight-semibold);
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+
+  :where(.m2w-table__body .m2w-table__row) {
+    transition: background-color var(--m2w-duration-fast) var(--m2w-ease-out);
+  }
+
+  :where(.m2w-table__body .m2w-table__row:hover) {
+    background-color: var(--m2w-surface-subtle);
+  }
+
+  :where(.m2w-table__body .m2w-table__row:last-child .m2w-table__cell),
+  :where(.m2w-table__body .m2w-table__row:last-child .m2w-table__head) {
+    border-bottom: 0;
+  }
+}

@@ -1,0 +1,6 @@
+@layer base {
+  :where([class*="m2w-"]) {
+    box-sizing: border-box;
+    font-family: var(--m2w-font-sans);
+  }
+}

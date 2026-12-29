@@ -1,0 +1,9 @@
+@layer theme {
+  :root {
+    --m2w-radius-xs: 3px;
+    --m2w-radius-sm: 5px;
+    --m2w-radius-md: 7px;
+    --m2w-radius-lg: 10px;
+    --m2w-radius-full: 9999px;
+  }
+}

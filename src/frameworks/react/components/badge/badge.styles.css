@@ -1,0 +1,60 @@
+@layer components {
+  :where(.m2w-badge) {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--m2w-space-1);
+    border: 1px solid transparent;
+    border-radius: var(--m2w-radius-full);
+    font-family: var(--m2w-font-sans);
+    font-weight: var(--m2w-weight-medium);
+    line-height: 1;
+    white-space: nowrap;
+  }
+
+  :where(.m2w-badge--sm) {
+    padding: 0.1875rem 0.5rem;
+    font-size: 0.6875rem;
+  }
+
+  :where(.m2w-badge--md) {
+    padding: 0.25rem 0.625rem;
+    font-size: var(--m2w-text-xs);
+  }
+
+  :where(.m2w-badge--lg) {
+    padding: 0.3125rem 0.75rem;
+    font-size: var(--m2w-text-sm);
+  }
+
+  :where(.m2w-badge--default) {
+    background-color: var(--m2w-primary);
+    color: var(--m2w-primary-foreground);
+  }
+
+  :where(.m2w-badge--secondary) {
+    background-color: var(--m2w-secondary);
+    color: var(--m2w-secondary-foreground);
+  }
+
+  :where(.m2w-badge--outline) {
+    background-color: transparent;
+    border-color: var(--m2w-border-strong);
+    color: var(--m2w-foreground);
+  }
+
+  :where(.m2w-badge--success) {
+    background-color: var(--m2w-success-surface);
+    color: var(--m2w-success-foreground);
+  }
+
+  :where(.m2w-badge--warning) {
+    background-color: var(--m2w-warning-surface);
+    color: var(--m2w-warning-foreground);
+  }
+
+  :where(.m2w-badge--danger) {
+    background-color: var(--m2w-danger-surface);
+    color: var(--m2w-danger-text);
+  }
+}

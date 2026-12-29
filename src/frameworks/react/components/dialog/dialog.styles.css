@@ -1,0 +1,60 @@
+@layer components {
+  :where(.m2w-dialog-overlay) {
+    position: fixed;
+    inset: 0;
+    z-index: 50;
+    background-color: var(--m2w-backdrop);
+  }
+
+  :where(.m2w-dialog-content) {
+    position: fixed;
+    left: 50%;
+    top: 50%;
+    z-index: 51;
+    width: min(calc(100vw - 2rem), 28rem);
+    transform: translate(-50%, -50%);
+    display: flex;
+    flex-direction: column;
+    gap: var(--m2w-space-4);
+    padding: var(--m2w-space-6);
+    border: 1px solid var(--m2w-border);
+    border-radius: var(--m2w-radius-lg);
+    background-color: var(--m2w-surface);
+    color: var(--m2w-foreground);
+    box-shadow: var(--m2w-shadow-overlay);
+    font-family: var(--m2w-font-sans);
+  }
+
+  :where(.m2w-dialog-content:focus-visible) {
+    outline: none;
+    box-shadow: var(--m2w-focus-ring), var(--m2w-shadow-overlay);
+  }
+
+  :where(.m2w-dialog-header) {
+    display: flex;
+    flex-direction: column;
+    gap: var(--m2w-space-1);
+  }
+
+  :where(.m2w-dialog-footer) {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: var(--m2w-space-2);
+  }
+
+  :where(.m2w-dialog-title) {
+    margin: 0;
+    font-size: var(--m2w-text-lg);
+    font-weight: var(--m2w-weight-semibold);
+    line-height: var(--m2w-leading-tight);
+    color: var(--m2w-foreground);
+  }
+
+  :where(.m2w-dialog-description) {
+    margin: 0;
+    font-size: var(--m2w-text-sm);
+    line-height: var(--m2w-leading-normal);
+    color: var(--m2w-muted-foreground);
+  }
+}

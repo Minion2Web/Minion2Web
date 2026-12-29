@@ -1,0 +1,42 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "lib": ["ES2023", "DOM", "DOM.Iterable"],
+    "module": "ESNext",
+    "moduleResolution": "Bundler",
+    "jsx": "react-jsx",
+    "strict": true,
+    "noUncheckedIndexedAccess": true,
+    "noImplicitOverride": true,
+    "noFallthroughCasesInSwitch": true,
+    "exactOptionalPropertyTypes": false,
+    "isolatedModules": true,
+    "verbatimModuleSyntax": true,
+    "resolveJsonModule": true,
+    "esModuleInterop": true,
+    "skipLibCheck": true,
+    "noEmit": true,
+    "types": ["node", "vite/client", "vitest/globals", "@testing-library/jest-dom"],
+    "paths": {
+      "minion2web": ["./src/index.ts"],
+      "minion2web/core": ["./src/core/index.ts"],
+      "minion2web/react": ["./src/frameworks/react/index.ts"],
+      "minion2web/react/*": ["./src/frameworks/react/components/*/index.ts"]
+    }
+  },
+  "include": [
+    "src/**/*.ts",
+    "src/**/*.tsx",
+    "dev/**/*.ts",
+    "dev/**/*.tsx",
+    "tests/**/*.ts",
+    "tests/**/*.tsx",
+    "benchmarks/**/*.ts",
+    "benchmarks/**/*.tsx",
+    "vite.config.ts",
+    "vite.dev.config.ts",
+    "vitest.config.ts",
+    "playwright.config.ts"
+  ],
+  "exclude": ["node_modules", "dist", "artifacts", "coverage"]
+}

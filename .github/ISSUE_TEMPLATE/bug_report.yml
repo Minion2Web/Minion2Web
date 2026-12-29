@@ -1,0 +1,32 @@
+name: Bug Report
+description: Report a defect in a Minion2Web component, styling token, or package export.
+labels: ["bug"]
+body:
+  - type: input
+    id: component
+    attributes:
+      label: Affected Component or Module
+      placeholder: e.g. react/button, core, styles.css
+    validations:
+      required: true
+  - type: textarea
+    id: description
+    attributes:
+      label: Description
+      description: Clear description of expected vs actual behavior.
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Reproduction Steps
+      description: Minimal code or steps to reproduce.
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Environment
+      placeholder: Framework version, bundler, Tailwind version (if any), browser
+    validations:
+      required: true

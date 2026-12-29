@@ -1,0 +1,37 @@
+# Dependencies
+node_modules/
+
+# Build & packaging outputs
+dist/
+artifacts/
+benchmarks/scenarios/runtime-app/dist/
+*.tgz
+*.tsbuildinfo
+
+# Test, coverage & generated runtime status files
+coverage/
+playwright-report/
+test-results/
+dev/fixtures/test-status.json
+benchmarks/results/latest.json
+benchmarks/reports/latest.md
+
+# Local tooling & caches
+.vite/
+*.log
+npm-debug.log*
+
+# Environment & secrets
+.env
+.env.*
+!.env.example
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Enforce single lockfile (Bun: bun.lock)
+package-lock.json
+pnpm-lock.yaml
+yarn.lock
+bun.lockb

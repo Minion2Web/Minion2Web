@@ -1,0 +1,117 @@
+{
+  "name": "minion2web",
+  "version": "0.1.0",
+  "packageManager": "bun@1.5.0",
+  "description": "Multi-framework component library starting with React 19, built on a framework-agnostic TypeScript core and native CSS custom properties.",
+  "type": "module",
+  "license": "MIT",
+  "sideEffects": [
+    "**/*.css"
+  ],
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "main": "./dist/index.js",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./core": {
+      "types": "./dist/core/index.d.ts",
+      "import": "./dist/core/index.js"
+    },
+    "./react": {
+      "types": "./dist/frameworks/react/index.d.ts",
+      "import": "./dist/frameworks/react/index.js"
+    },
+    "./react/button": {
+      "types": "./dist/frameworks/react/components/button/index.d.ts",
+      "import": "./dist/frameworks/react/components/button/index.js"
+    },
+    "./react/input": {
+      "types": "./dist/frameworks/react/components/input/index.d.ts",
+      "import": "./dist/frameworks/react/components/input/index.js"
+    },
+    "./react/badge": {
+      "types": "./dist/frameworks/react/components/badge/index.d.ts",
+      "import": "./dist/frameworks/react/components/badge/index.js"
+    },
+    "./react/separator": {
+      "types": "./dist/frameworks/react/components/separator/index.d.ts",
+      "import": "./dist/frameworks/react/components/separator/index.js"
+    },
+    "./react/dialog": {
+      "types": "./dist/frameworks/react/components/dialog/index.d.ts",
+      "import": "./dist/frameworks/react/components/dialog/index.js"
+    },
+    "./react/dropdown": {
+      "types": "./dist/frameworks/react/components/dropdown/index.d.ts",
+      "import": "./dist/frameworks/react/components/dropdown/index.js"
+    },
+    "./react/toast": {
+      "types": "./dist/frameworks/react/components/toast/index.d.ts",
+      "import": "./dist/frameworks/react/components/toast/index.js"
+    },
+    "./styles.css": "./dist/styles.css",
+    "./react/styles.css": "./dist/styles.css",
+    "./tokens.css": "./dist/tokens.css",
+    "./package.json": "./package.json"
+  },
+  "scripts": {
+    "dev": "node dev/server/start-dev.mjs",
+    "build": "node scripts/build/build-lib.mjs",
+    "test": "node scripts/validation/run-tests.mjs",
+    "test:watch": "vitest",
+    "test:coverage": "c8 --src src --include \"src/**\" --exclude \"**/*.test.*\" --reporter=text --reporter=json-summary vitest run",
+    "test:browser": "playwright test",
+    "lint": "biome check src dev tests benchmarks scripts",
+    "typecheck": "tsc --noEmit && tsc -p tsconfig.build.json --noEmit",
+    "format": "biome format --write src dev tests benchmarks scripts",
+    "benchmark": "node scripts/validation/run-benchmarks.mjs",
+    "benchmark:report": "node scripts/validation/generate-benchmark-report.mjs",
+    "pack": "node scripts/release/pack.mjs",
+    "package:check": "node scripts/validation/package-check.mjs",
+    "release:check": "node scripts/release/release-check.mjs"
+  },
+  "peerDependencies": {
+    "react": "^18.2.0 || ^19.0.0",
+    "react-dom": "^18.2.0 || ^19.0.0"
+  },
+  "dependencies": {
+    "@radix-ui/react-dialog": "1.1.23",
+    "@radix-ui/react-dropdown-menu": "2.1.24",
+    "class-variance-authority": "0.7.1",
+    "clsx": "2.1.1",
+    "sonner": "2.0.8",
+    "tailwind-merge": "3.7.3"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "2.6.11",
+    "@playwright/test": "1.66.1",
+    "@tailwindcss/vite": "4.3.3",
+    "@testing-library/dom": "10.4.1",
+    "@testing-library/jest-dom": "6.9.1",
+    "@testing-library/react": "16.3.2",
+    "@types/node": "26.6.11",
+    "@types/react": "19.3.4",
+    "@types/react-dom": "19.3.0",
+    "@vitejs/plugin-react": "5.1.3",
+    "axe-core": "4.14.1",
+    "c8": "11.0.0",
+    "jsdom": "27.4.0",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "tailwindcss": "4.3.3",
+    "typescript": "5.9.3",
+    "vite": "7.3.6",
+    "vitest": "3.2.7"
+  },
+  "engines": {
+    "node": ">=20.19.0"
+  }
+}

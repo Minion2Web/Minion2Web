@@ -1,0 +1,142 @@
+@layer components {
+  :where(.m2w-button) {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--m2w-space-2);
+    border: 1px solid transparent;
+    border-radius: var(--m2w-radius-md);
+    font-family: var(--m2w-font-sans);
+    font-weight: var(--m2w-weight-medium);
+    line-height: 1;
+    white-space: nowrap;
+    cursor: pointer;
+    user-select: none;
+    text-decoration: none;
+    transition:
+      background-color var(--m2w-duration-fast) var(--m2w-ease-out),
+      border-color var(--m2w-duration-fast) var(--m2w-ease-out),
+      color var(--m2w-duration-fast) var(--m2w-ease-out),
+      transform var(--m2w-duration-fast) var(--m2w-ease-out);
+  }
+
+  :where(.m2w-button:focus-visible),
+  :where(.m2w-button[data-state="focus"]) {
+    outline: none;
+    box-shadow: var(--m2w-focus-ring);
+  }
+
+  :where(.m2w-button:active:not(:disabled)),
+  :where(.m2w-button[data-state="active"]:not(:disabled)) {
+    transform: scale(0.985);
+  }
+
+  :where(.m2w-button:disabled) {
+    opacity: 0.52;
+    cursor: not-allowed;
+    pointer-events: auto;
+  }
+
+  :where(.m2w-button--sm) {
+    height: var(--m2w-control-sm);
+    padding-inline: var(--m2w-space-3);
+    font-size: var(--m2w-text-xs);
+  }
+
+  :where(.m2w-button--md) {
+    height: var(--m2w-control-md);
+    padding-inline: var(--m2w-space-4);
+    font-size: var(--m2w-text-sm);
+  }
+
+  :where(.m2w-button--lg) {
+    height: var(--m2w-control-lg);
+    padding-inline: var(--m2w-space-5);
+    font-size: var(--m2w-text-md);
+  }
+
+  :where(.m2w-button--icon) {
+    height: var(--m2w-control-md);
+    width: var(--m2w-control-md);
+    padding: 0;
+  }
+
+  :where(.m2w-button--primary) {
+    background-color: var(--m2w-primary);
+    color: var(--m2w-primary-foreground);
+  }
+
+  :where(.m2w-button--primary:hover:not(:disabled)),
+  :where(.m2w-button--primary[data-state="hover"]:not(:disabled)) {
+    background-color: var(--m2w-primary-hover);
+  }
+
+  :where(.m2w-button--primary:active:not(:disabled)),
+  :where(.m2w-button--primary[data-state="active"]:not(:disabled)) {
+    background-color: var(--m2w-primary-active);
+  }
+
+  :where(.m2w-button--secondary) {
+    background-color: var(--m2w-secondary);
+    color: var(--m2w-secondary-foreground);
+  }
+
+  :where(.m2w-button--secondary:hover:not(:disabled)),
+  :where(.m2w-button--secondary[data-state="hover"]:not(:disabled)) {
+    background-color: var(--m2w-secondary-hover);
+  }
+
+  :where(.m2w-button--secondary:active:not(:disabled)),
+  :where(.m2w-button--secondary[data-state="active"]:not(:disabled)) {
+    background-color: var(--m2w-secondary-active);
+  }
+
+  :where(.m2w-button--outline) {
+    background-color: transparent;
+    border-color: var(--m2w-border-strong);
+    color: var(--m2w-foreground);
+  }
+
+  :where(.m2w-button--outline:hover:not(:disabled)),
+  :where(.m2w-button--outline[data-state="hover"]:not(:disabled)) {
+    background-color: var(--m2w-muted);
+  }
+
+  :where(.m2w-button--ghost) {
+    background-color: transparent;
+    color: var(--m2w-foreground);
+  }
+
+  :where(.m2w-button--ghost:hover:not(:disabled)),
+  :where(.m2w-button--ghost[data-state="hover"]:not(:disabled)) {
+    background-color: var(--m2w-muted);
+  }
+
+  :where(.m2w-button--danger) {
+    background-color: var(--m2w-danger);
+    color: var(--m2w-danger-foreground);
+  }
+
+  :where(.m2w-button--danger:hover:not(:disabled)),
+  :where(.m2w-button--danger[data-state="hover"]:not(:disabled)) {
+    background-color: var(--m2w-danger-hover);
+  }
+
+  :where(.m2w-button--danger:active:not(:disabled)),
+  :where(.m2w-button--danger[data-state="active"]:not(:disabled)) {
+    background-color: var(--m2w-danger-active);
+  }
+
+  :where(.m2w-button__spinner) {
+    width: 1em;
+    height: 1em;
+    flex-shrink: 0;
+    animation: m2w-spin 700ms linear infinite;
+  }
+
+  @keyframes m2w-spin {
+    to {
+      transform: rotate(360deg);
+    }
+  }
+}

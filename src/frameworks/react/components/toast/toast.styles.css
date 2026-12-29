@@ -1,0 +1,18 @@
+@layer components {
+  :where(.m2w-toaster) {
+    --normal-bg: var(--m2w-surface);
+    --normal-border: var(--m2w-border);
+    --normal-text: var(--m2w-foreground);
+    font-family: var(--m2w-font-sans);
+  }
+
+  :where(.m2w-toast) {
+    border: 1px solid var(--m2w-border);
+    border-radius: var(--m2w-radius-md);
+    background-color: var(--m2w-surface);
+    color: var(--m2w-foreground);
+    box-shadow: var(--m2w-shadow-sm);
+    font-family: var(--m2w-font-sans);
+    font-size: var(--m2w-text-sm);
+  }
+}

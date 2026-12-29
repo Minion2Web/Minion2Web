@@ -1,0 +1,14 @@
+@layer theme {
+  :root {
+    --m2w-duration-fast: 120ms;
+    --m2w-duration-normal: 180ms;
+    --m2w-ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    :root {
+      --m2w-duration-fast: 0ms;
+      --m2w-duration-normal: 0ms;
+    }
+  }
+}

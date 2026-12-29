@@ -1,0 +1,81 @@
+@layer theme {
+  :root,
+  [data-theme="light"] {
+    color-scheme: light;
+
+    --m2w-background: #f8f8f6;
+    --m2w-surface: #ffffff;
+    --m2w-surface-subtle: #f3f3f0;
+    --m2w-foreground: #18181b;
+    --m2w-muted: #f1f1ee;
+    --m2w-muted-foreground: #52525b;
+
+    --m2w-primary: #18181b;
+    --m2w-primary-hover: #27272a;
+    --m2w-primary-active: #09090b;
+    --m2w-primary-foreground: #ffffff;
+
+    --m2w-secondary: #ecece8;
+    --m2w-secondary-hover: #e2e2dd;
+    --m2w-secondary-active: #d6d6d0;
+    --m2w-secondary-foreground: #18181b;
+
+    --m2w-border: #e4e4e0;
+    --m2w-border-strong: #c8c8c2;
+    --m2w-ring: #18181b;
+    --m2w-backdrop: rgba(17, 18, 20, 0.48);
+
+    --m2w-danger: #b91c1c;
+    --m2w-danger-hover: #991b1b;
+    --m2w-danger-active: #7f1d1d;
+    --m2w-danger-foreground: #ffffff;
+    --m2w-danger-surface: #fef2f2;
+    --m2w-danger-text: #991b1b;
+
+    --m2w-success-surface: #ecfdf3;
+    --m2w-success-foreground: #166534;
+
+    --m2w-warning-surface: #fef9c3;
+    --m2w-warning-foreground: #854d0e;
+  }
+
+  [data-theme="dark"],
+  .dark {
+    color-scheme: dark;
+
+    --m2w-background: #111214;
+    --m2w-surface: #18191c;
+    --m2w-surface-subtle: #202226;
+    --m2w-foreground: #f4f4f5;
+    --m2w-muted: #222429;
+    --m2w-muted-foreground: #a1a1aa;
+
+    --m2w-primary: #f4f4f5;
+    --m2w-primary-hover: #e4e4e7;
+    --m2w-primary-active: #d4d4d8;
+    --m2w-primary-foreground: #111214;
+
+    --m2w-secondary: #26282e;
+    --m2w-secondary-hover: #30333a;
+    --m2w-secondary-active: #3a3e46;
+    --m2w-secondary-foreground: #f4f4f5;
+
+    --m2w-border: #2c2f36;
+    --m2w-border-strong: #434752;
+    --m2w-ring: #e4e4e7;
+    --m2w-backdrop: rgba(0, 0, 0, 0.68);
+
+    --m2w-danger: #dc2626;
+    --m2w-danger-hover: #ef4444;
+    --m2w-danger-active: #b91c1c;
+    --m2w-danger-foreground: #ffffff;
+    --m2w-danger-surface: #450a0a;
+    --m2w-danger-text: #fca5a5;
+
+    --m2w-success-surface: #052e16;
+    --m2w-success-foreground: #86efac;
+
+    --m2w-warning-surface: #422006;
+    --m2w-warning-foreground: #fde047;
+  }
+}

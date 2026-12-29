@@ -1,0 +1,25 @@
+name: Component or Framework Proposal
+description: Propose a new component, enhancement, or framework integration.
+labels: ["enhancement"]
+body:
+  - type: input
+    id: target
+    attributes:
+      label: Target Framework / Component
+      placeholder: e.g. React Tabs or Vue Button
+    validations:
+      required: true
+  - type: textarea
+    id: api
+    attributes:
+      label: Proposed Public API & Accessibility Requirements
+      description: Describe props, native HTML semantics, ARIA attributes, and keyboard interactions.
+    validations:
+      required: true
+  - type: textarea
+    id: rationale
+    attributes:
+      label: Motivation
+      description: Explain the production use case.
+    validations:
+      required: true

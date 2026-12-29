@@ -46,7 +46,7 @@ jobs:
         uses: changesets/action@v1
         with:
           version: bunx @changesets/cli version
-          publish: bun run build && bun run package:check && npm publish --access public
+          publish: node scripts/release/publish.mjs
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
